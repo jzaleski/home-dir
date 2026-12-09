@@ -1,0 +1,19 @@
+nojzaleskirc_file="$HOME/.nojzaleskirc";
+if [ -e "$nojzaleskirc_file" ]; then
+  return 0;
+fi
+
+jzaleskirc_overrides_file="$HOME/.jzaleskirc-overrides";
+if [ -e "$jzaleskirc_overrides_file" ]; then
+  source ${jzaleskirc_overrides_file};
+fi
+
+if [ -z "$JZALESKI_BASE_PATH" ]; then
+  export JZALESKI_BASE_PATH="/opt/local/bin:/opt/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin";
+fi
+
+if [ -z "$JZALESKI_SOURCE_DIRECTORY" ]; then
+  export JZALESKI_SOURCE_DIRECTORY="$HOME/src";
+fi
+
+export PATH="$JZALESKI_BASE_PATH";

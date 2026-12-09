@@ -38,6 +38,19 @@ for d in home overrides; do
   done
 done
 
+# configure shell init for `.jzaleskirc` if it exists
+if [ -e "$HOME/.jzaleskirc" ] || [ -e "home/.jzaleskirc" ]; then
+  for shell_init_script in "$HOME/.bashrc" "$HOME/.zshrc"; do
+    if [ ! -e "$shell_init_script" ]; then
+      touch "$shell_init_script";
+    fi
+
+    if ! \grep "source \$HOME/.jzaleskirc" "$shell_init_script" > /dev/null 2>&1; then
+      echo -e "\n# _jzaleski_ specific initialization\n[[ -e \"\$HOME/.jzaleskirc\" ]] && JZALESKI_BASE_PATH=\$PATH source \$HOME/.jzaleskirc;" >> "$shell_init_script";
+    fi
+  done
+fi
+
 # reload the shell-config (it may have changed)
 source $HOME/.bashrc;
 
