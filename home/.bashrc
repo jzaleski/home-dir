@@ -95,13 +95,7 @@ if [ -e $BASH_PROMPT_FILE ]; then
   source $BASH_PROMPT_FILE;
 fi
 
-# Load any custom init-scripts (the filename *must* end-with ".bash")
-CUSTOM_INIT_SCRIPTS_DIRECTORY=$HOME/.home-dir/init;
-if [ -d $CUSTOM_INIT_SCRIPTS_DIRECTORY ]; then
-  for f in $(find "$CUSTOM_INIT_SCRIPTS_DIRECTORY" -type f -o -type l | grep "\.bash\$" | sort); do
-    source $f;
-  done
+# If it exists, process ".jzaleskirc"
+if [ -e "$HOME/.jzaleskirc" ]; then
+  JZALESKI_BASE_PATH=$PATH source $HOME/.jzaleskirc;
 fi
-
-# Add node-modules dot-bin-dir and home dot-local bin-dir to the `PATH` at the last possible moment
-export PATH=./node_modules/.bin:$HOME/.local/bin:$PATH;

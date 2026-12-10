@@ -17,3 +17,31 @@ if [ -z "$JZALESKI_SOURCE_DIRECTORY" ]; then
 fi
 
 export PATH="$JZALESKI_BASE_PATH";
+
+# Load any custom init-scripts
+if [ -n "$ZSH_VERSION" ]; then
+  custom_init_scripts_extension="zsh";
+elif [ -n "$BASH_VERSION" ]; then
+  custom_init_scripts_extension="bash";
+fi
+
+if [ -n "$custom_init_scripts_extension" ]; then
+  custom_init_scripts_directory="$HOME/.jzaleski/init";
+  if [ -d "$custom_init_scripts_directory" ]; then
+    for f in $(find "$custom_init_scripts_directory" -type f -o -type l | grep "\.${custom_init_scripts_extension}\$" | sort); do
+      source "$f";
+    done
+  fi
+fi
+
+# Add home dot-bin-dir to the `PATH`
+home_bin_dir="$HOME/bin";
+if [ -e "$home_bin_dir" ] && [[ ":$PATH:" != *":$home_bin_dir:"* ]]; then
+  export PATH="$home_bin_dir:$PATH";
+fi
+
+# Add home dot-local bin-dir to the `PATH` at the last possible moment
+home_local_bin_dir="$HOME/.local/bin";
+if [[ ":$PATH:" != *":$home_local_bin_dir:"* ]]; then
+  export PATH="$home_local_bin_dir:$PATH";
+fi
